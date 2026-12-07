@@ -1,0 +1,16 @@
+.gcloudignore
+.git/
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+.env
+.env.*
+!.env.example
+private_uploads/
+uploads/
+node_modules/
+tests/
+documentation/

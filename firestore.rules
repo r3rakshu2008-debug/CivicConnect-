@@ -1,0 +1,68 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function role() { return request.auth.token.role; }
+    function citizen() { return signedIn() && role() == 'citizen'; }
+    function authority() { return signedIn() && role() == 'government_authority'; }
+    function admin() { return signedIn() && role() == 'super_admin'; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == 'citizen';
+      allow update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.role == resource.data.role;
+      allow delete: if false;
+    }
+
+    match /complaints/{id} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /supports/{id} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /status_history/{id} {
+      allow read, create, update, delete: if false;
+    }
+
+    match /authority_applications/{id} {
+      allow create: if signedIn();
+      allow read: if admin() || (signedIn() && resource.data.user_id == request.auth.uid);
+      allow update, delete: if admin();
+    }
+
+    match /government_documents/{id} {
+      allow read, write: if admin();
+    }
+
+    match /departments/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /notifications/{id} {
+      allow read: if signedIn() && (resource.data.user_id == request.auth.uid || admin());
+      allow create, update, delete: if false;
+    }
+
+    match /audit_logs/{id} {
+      allow read: if admin();
+      allow write: if false;
+    }
+
+    match /model_predictions/{id} {
+      allow read: if authority() || admin();
+      allow write: if false;
+    }
+
+    match /platform_stats/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

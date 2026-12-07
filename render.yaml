@@ -1,0 +1,39 @@
+services:
+  - type: keyvalue
+    name: civicconnect-ratelimit
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: civicconnect
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn backend.app:app --workers 1 --threads 8 --timeout 120
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: DEMO_MODE
+        value: "false"
+      - key: FLASK_SECRET
+        generateValue: true
+      - key: FIREBASE_PROJECT_ID
+        sync: false
+      - key: FIREBASE_CREDENTIALS_JSON
+        sync: false
+      - key: FIREBASE_WEB_API_KEY
+        sync: false
+      - key: FIREBASE_AUTH_DOMAIN
+        sync: false
+      - key: FIREBASE_APP_ID
+        sync: false
+      - key: FIREBASE_MESSAGING_SENDER_ID
+        sync: false
+      - key: FIREBASE_STORAGE_BUCKET
+        sync: false
+      - key: RATELIMIT_STORAGE_URI
+        fromService:
+          type: keyvalue
+          name: civicconnect-ratelimit
+          property: connectionString

@@ -1,0 +1,17 @@
+text,urgency,category
+"major bridge collapse and people trapped",High,Public Safety Infrastructure
+"severe fire near market and road blocked",High,Public Safety Infrastructure
+"open live electrical wire threatening pedestrians",High,Public Safety Infrastructure
+"contaminated water causing illness",High,Water Supply
+"main pipeline burst flooding homes",High,Water Supply
+"building wall may collapse",High,Public Safety Infrastructure
+"massive garbage pile in school area",Moderate,Garbage Disposal
+"streetlight pole broken for several days",Moderate,Streetlight Issues
+"large pothole damaging vehicles",Moderate,Road Damage
+"drain overflow spreading on main road",Moderate,Drainage Problems
+"traffic signal stopped working",Moderate,Traffic and Public Infrastructure
+"air pollution from illegal burning",Moderate,Environmental Problems
+"small crack on side pavement",Low,Road Damage
+"minor garbage bin needs replacement",Low,Garbage Disposal
+"public toilet tap dripping",Low,Public Sanitation
+"single streetlight flickering",Low,Streetlight Issues
